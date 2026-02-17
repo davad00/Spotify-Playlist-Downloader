@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Playlist Downloader - Download Your Playlists as MP3</title>
+    <meta name="description" content="Free, open-source tool to download Spotify playlists as MP3 files with automatic renaming and organization.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #ffffff;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 80px 20px;
+        }
+        
+        .logo {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #1DB954 0%, #1ed760 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            font-size: 1.3em;
+            color: #b3b3b3;
+            margin-bottom: 40px;
+        }
+        
+        .disclaimer {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 40px auto;
+            max-width: 800px;
+            font-size: 0.9em;
+            color: #fca5a5;
+        }
+        
+        .disclaimer strong {
+            color: #ef4444;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #1DB954;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1ed760;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(29, 185, 84, 0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid #1DB954;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(29, 185, 84, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 80px 0;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #1DB954;
+            box-shadow: 0 10px 30px rgba(29, 185, 84, 0.2);
+        }
+        
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: #1DB954;
+        }
+        
+        .feature-card p {
+            color: #b3b3b3;
+        }
+        
+        .screenshot {
+            margin: 60px 0;
+            text-align: center;
+        }
+        
+        .screenshot img {
+            max-width: 100%;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        .how-to {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 60px 40px;
+            margin: 80px 0;
+        }
+        
+        .how-to h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            color: #1DB954;
+        }
+        
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .step {
+            text-align: center;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: #1DB954;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+        
+        .step h3 {
+            margin-bottom: 10px;
+        }
+        
+        .step p {
+            color: #b3b3b3;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 80px;
+        }
+        
+        footer p {
+            color: #666;
+            margin: 10px 0;
+        }
+        
+        .legal {
+            font-size: 0.85em;
+            color: #555;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .subtitle {
+                font-size: 1.1em;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🎵</div>
+            <h1>Spotify Playlist Downloader</h1>
+            <p class="subtitle">Download your favorite Spotify playlists as high-quality MP3 files</p>
+            
+            <div class="disclaimer">
+                <strong>⚠️ Disclaimer:</strong> This project is not affiliated with, endorsed by, or connected to Spotify AB. 
+                This is an independent tool for personal use only. Respect artists and copyright laws. 
+                Consider supporting artists by purchasing their music or subscribing to streaming services.
+            </div>
+            
+            <div class="cta-buttons">
+                <a href="https://github.com/yourusername/spotify-playlist-downloader/releases" class="btn btn-primary">
+                    ⬇️ Download v1.0.0
+                </a>
+                <a href="https://github.com/yourusername/spotify-playlist-downloader" class="btn btn-secondary">
+                    📖 View on GitHub
+                </a>
+            </div>
+        </header>
+        
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🎵</div>
+                <h3>Easy Downloads</h3>
+                <p>Simply paste a Spotify playlist URL and download all tracks as high-quality MP3 files (320kbps)</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🔢</div>
+                <h3>Auto Rename</h3>
+                <p>Automatically rename files to match playlist order with customizable numbering</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>FFmpeg Bundled</h3>
+                <p>No external dependencies! FFmpeg is included - just download and run</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>Modern UI</h3>
+                <p>Beautiful dark theme interface with real-time progress tracking</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">💾</div>
+                <h3>Smart Caching</h3>
+                <p>Playlist data is cached to avoid re-downloading existing files</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Privacy First</h3>
+                <p>All processing happens locally on your machine. No data is sent to external servers</p>
+            </div>
+        </section>
+        
+        <section class="how-to">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Get API Credentials</h3>
+                    <p>Create a free Spotify app at developer.spotify.com to get your API keys</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Paste Playlist URL</h3>
+                    <p>Copy any Spotify playlist URL and paste it into the app</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Download</h3>
+                    <p>Click download and watch as your playlist is converted to MP3 files</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Enjoy</h3>
+                    <p>Files are automatically organized and ready to play on any device</p>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p><strong>Spotify Playlist Downloader</strong> - v1.0.0</p>
+            <p>Open Source • MIT License • Made with ❤️</p>
+            <p class="legal">
+                Not affiliated with Spotify AB. All trademarks are property of their respective owners.<br>
+                This tool is for personal use only. Please respect copyright laws and support artists.
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
